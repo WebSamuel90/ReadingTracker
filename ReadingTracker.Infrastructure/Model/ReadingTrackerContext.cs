@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using ReadingTracker.Domain;
 
 namespace ReadingTracker.Infrastructure.Model;
@@ -13,19 +15,19 @@ public class ReadingTrackerContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        //var config = new ConfigurationBuilder()
-        //     .AddUserSecrets<ReadingTrackerContext>()
-        //     .Build();
+        var config = new ConfigurationBuilder()
+             .AddUserSecrets<ReadingTrackerContext>()
+             .Build();
 
-        //var connectionString = new SqlConnectionStringBuilder()
-        //{
-        //    DataSource = config["Server"],
-        //    InitialCatalog = config["Database"],
-        //    IntegratedSecurity = true,
-        //    TrustServerCertificate = true
-        //}.ToString();
+        var connectionString = new SqlConnectionStringBuilder()
+        {
+            DataSource = config["Server"],
+            InitialCatalog = config["Database"],
+            IntegratedSecurity = true,
+            TrustServerCertificate = true
+        }.ToString();
 
-        //optionsBuilder.UseSqlServer(connectionString);
+        optionsBuilder.UseSqlServer(connectionString);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
