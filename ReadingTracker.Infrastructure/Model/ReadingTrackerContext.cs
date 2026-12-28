@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using ReadingTracker.Domain;
+using ReadingTracker.Infrastructure.Seeding;
 
 namespace ReadingTracker.Infrastructure.Model;
 
@@ -27,7 +28,15 @@ public class ReadingTrackerContext : DbContext
             TrustServerCertificate = true
         }.ToString();
 
-        optionsBuilder.UseSqlServer(connectionString);
+        optionsBuilder.UseSqlServer(connectionString)
+            .UseSeeding((context, _) =>
+            {
+                DatabaseSeeder.SeedLanguages((ReadingTrackerContext)context);
+                DatabaseSeeder.SeedGenres((ReadingTrackerContext)context);
+                DatabaseSeeder.SeedAuthors((ReadingTrackerContext)context);
+                DatabaseSeeder.SeedSeries((ReadingTrackerContext)context);
+                DatabaseSeeder.SeedBooks((ReadingTrackerContext)context);
+            });
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
