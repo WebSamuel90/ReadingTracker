@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="ReadingTracker/ReadingTracker.csproj" />
+  <Project Path="ReadingTracker.Domain/ReadingTracker.Domain.csproj" />
+  <Project Path="ReadingTracker.Infrastructure/ReadingTracker.Infrastructure.csproj" />
+  <Project Path="ReadingTracker/ReadingTracker.Presentation.csproj" />
 </Solution>
