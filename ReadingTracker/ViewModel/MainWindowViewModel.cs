@@ -1,5 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Data.SqlClient;
+using System.Diagnostics;
+using System.Windows;
 
 namespace ReadingTracker.Presentation.ViewModel;
 
@@ -9,17 +12,73 @@ public partial class MainWindowViewModel : ObservableObject
     private ObservableObject? _currentViewModel;
 
     public LanguagesViewModel LanguagesViewModel { get; }
+    public GenresViewModel GenresViewModel { get; }
+    public SeriesViewModel SeriesViewModel { get; }
 
     public MainWindowViewModel()
     {
         LanguagesViewModel = new LanguagesViewModel();
+        GenresViewModel = new GenresViewModel();
+        SeriesViewModel = new SeriesViewModel();
     }
 
     [RelayCommand]
     private async Task NavigateToLanguages()
     {
-        await LanguagesViewModel.InitializeAsync();
-        CurrentViewModel = LanguagesViewModel;
+        try
+        {
+            await LanguagesViewModel.InitializeAsync();
+            CurrentViewModel = LanguagesViewModel;
+        }
+        catch (SqlException ex)
+        {
+            Debug.WriteLine(ex);
+            MessageBox.Show(
+                "A database error occurred. Please try again.",
+                "Database error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
+            );
+        }
     }
 
+    [RelayCommand]
+    private async Task NavigateToGenres()
+    {
+        try
+        {
+            await GenresViewModel.InitializeAsync();
+            CurrentViewModel = GenresViewModel;
+        }
+        catch (SqlException ex)
+        {
+            Debug.WriteLine(ex);
+            MessageBox.Show(
+                "A database error occurred. Please try again.",
+                "Database error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
+            );
+        }
+    }
+
+    [RelayCommand]
+    private async Task NavigateToSeries()
+    {
+        try
+        {
+            await SeriesViewModel.InitializeAsync();
+            CurrentViewModel = SeriesViewModel;
+        }
+        catch (SqlException ex)
+        {
+            Debug.WriteLine(ex);
+            MessageBox.Show(
+                "A database error occurred. Please try again.",
+                "Database error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
+            );
+        }
+    }
 }

@@ -4,11 +4,11 @@ using System.Windows;
 namespace ReadingTracker.Presentation.Dialogs;
 
 /// <summary>
-/// Interaction logic for LanguageDialog.xaml
+/// Interaction logic for NameDialog.xaml
 /// </summary>
-public partial class LanguageDialog : Window
+public partial class NameDialog : Window
 {
-    public LanguageDialog(LanguageDialogViewModel viewModel, string title)
+    public NameDialog(NameDialogViewModel viewModel, string title)
     {
         InitializeComponent();
 

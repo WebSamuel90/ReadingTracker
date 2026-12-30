@@ -1,12 +1,102 @@
-﻿<UserControl x:Class="ReadingTracker.Presentation.Views.GenresView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:ReadingTracker.Presentation.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+﻿<UserControl
+    x:Class="ReadingTracker.Presentation.Views.GenresView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+
     <Grid>
-            
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="Genres" />
+
+                <TextBlock
+                    Margin="0,6,0,0"
+                    Style="{StaticResource PageSubtitleStyle}"
+                    Text="Manage the genres in your library"
+                    />
+            </StackPanel>
+
+            <Button
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Command="{Binding CreateGenreCommand}"
+                Content="+ Add genre"
+                Style="{StaticResource PrimaryButtonStyle}"
+                />
+        </Grid>
+
+        <Border
+            Grid.Row="1"
+            Background="{StaticResource SurfaceBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            ClipToBounds="True"
+            CornerRadius="6"
+            >
+
+            <DataGrid ItemsSource="{Binding Genres}" Style="{StaticResource EntityDataGridStyle}">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Name}"
+                        Header="Name"
+                        />
+
+                    <DataGridTemplateColumn Width="180" Header="Actions">
+
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="DataGridColumnHeader">
+                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTemplateColumn.HeaderStyle>
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+
+                                    <Button
+                                        Command="{Binding DataContext.EditGenreCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Edit"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        />
+
+                                    <Button
+                                        Command="{Binding DataContext.DeleteGenreCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Delete"
+                                        Style="{StaticResource DeleteButtonStyle}"
+                                        />
+
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock
+            Grid.Row="2"
+            Margin="0,16,0,0"
+            FontSize="12"
+            Foreground="{StaticResource TextSecondaryBrush}"
+            Text="{Binding Genres.Count, StringFormat='Total genres: {0}'}"
+            />
     </Grid>
 </UserControl>

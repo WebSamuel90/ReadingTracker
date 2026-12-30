@@ -3,8 +3,15 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace ReadingTracker.Presentation.ViewModel;
 
-public partial class LanguageDialogViewModel : ObservableObject
+public partial class NameDialogViewModel : ObservableObject
 {
+    private readonly int _maxLength;
+
+    public NameDialogViewModel(int maxLength)
+    {
+        _maxLength = maxLength;
+    }
+
     [ObservableProperty]
     private string _name = string.Empty;
     [ObservableProperty]
@@ -16,14 +23,14 @@ public partial class LanguageDialogViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(Name))
         {
-            ErrorMessage = "The language name cannot be empty";
+            ErrorMessage = "The name cannot be empty";
             return;
         }
 
         var newName = Name.Trim();
-        if (newName.Length > 50)
+        if (newName.Length > _maxLength)
         {
-            ErrorMessage = "The language name cannot be more than 50 characters";
+            ErrorMessage = $"The name cannot be more than {_maxLength} characters";
             return;
         }
 

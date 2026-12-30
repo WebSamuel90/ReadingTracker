@@ -16,6 +16,13 @@
             <DataTemplate DataType="{x:Type vm:LanguagesViewModel}">
                 <views:LanguagesView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:GenresViewModel}">
+                <views:GenresView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SeriesViewModel}">
+                <views:SeriesView />
+            </DataTemplate>
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>
