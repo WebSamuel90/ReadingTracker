@@ -20,4 +20,8 @@
     <ProjectReference Include="..\ReadingTracker.Infrastructure\ReadingTracker.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Dialogs\" />
+  </ItemGroup>
+
 </Project>
