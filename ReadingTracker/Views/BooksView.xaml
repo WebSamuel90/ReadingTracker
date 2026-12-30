@@ -1,12 +1,200 @@
-﻿<UserControl x:Class="ReadingTracker.Presentation.Views.BooksView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:ReadingTracker.Presentation.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+﻿<UserControl
+    x:Class="ReadingTracker.Presentation.Views.BooksView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+
     <Grid>
-            
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Page header  -->
+        <Grid Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="Books" />
+                <TextBlock
+                    Margin="0,6,0,0"
+                    Style="{StaticResource PageSubtitleStyle}"
+                    Text="Manage your personal reading library"
+                    />
+            </StackPanel>
+
+            <Button
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Command="{Binding CreateBookCommand}"
+                Content="+ Add book"
+                Style="{StaticResource PrimaryButtonStyle}"
+                />
+        </Grid>
+
+        <!--  Search and filters  -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="180" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Margin="0,0,16,0">
+                <TextBlock
+                    Margin="0,0,0,6"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    Text="Search books"
+                    />
+
+                <TextBox Style="{StaticResource FormTextBoxStyle}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock
+                    Margin="0,0,0,6"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    Text="Reading status"
+                    />
+
+                <ComboBox
+                    Height="40"
+                    VerticalContentAlignment="Center"
+                    FontSize="14"
+                    ItemsSource="{Binding StatusFilters}"
+                    SelectedItem="{Binding SelectedStatusFilter}"
+                    />
+            </StackPanel>
+        </Grid>
+
+        <!--  Books list  -->
+        <Border
+            Grid.Row="2"
+            Background="{StaticResource SurfaceBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            ClipToBounds="True"
+            CornerRadius="6"
+            >
+
+            <DataGrid
+                ItemsSource="{Binding Books}"
+                MinRowHeight="60"
+                RowHeight="NaN"
+                Style="{StaticResource EntityDataGridStyle}"
+                >
+
+                <DataGrid.Columns>
+
+                    <DataGridTemplateColumn Width="2*" Header="Title">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,10">
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="{Binding Title}"
+                                        TextWrapping="Wrap"
+                                        />
+
+                                    <StackPanel Margin="0,4,0,0" Orientation="Horizontal">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{StaticResource TextSecondaryBrush}"
+                                            Text="{Binding Series.Name}"
+                                            />
+
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{StaticResource TextSecondaryBrush}"
+                                            Text="{Binding SeriesPart, StringFormat=' #{0:0.##}'}"
+                                            />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Width="1.5*" Header="Authors">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ItemsControl Margin="0,8" ItemsSource="{Binding Authors}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock TextWrapping="Wrap">
+                                                <Run Text="{Binding FirstName, Mode=OneWay}" />
+                                                <Run Text=" " />
+                                                <Run Text="{Binding LastName, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn
+                        Width="100"
+                        Binding="{Binding Language.Name}"
+                        Header="Language"
+                        />
+
+                    <DataGridTextColumn
+                        Width="120"
+                        Binding="{Binding ReadingStatus}"
+                        Header="Status"
+                        />
+
+                    <DataGridTextColumn
+                        Width="70"
+                        Binding="{Binding Rating, StringFormat='{}{0}/5'}"
+                        Header="Rating"
+                        />
+
+                    <DataGridTemplateColumn Width="160" Header="Actions">
+
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="DataGridColumnHeader">
+                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTemplateColumn.HeaderStyle>
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+
+                                    <Button
+                                        Command="{Binding DataContext.EditBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Edit"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        />
+
+                                    <Button
+                                        Command="{Binding DataContext.DeleteBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Delete"
+                                        Style="{StaticResource DeleteButtonStyle}"
+                                        />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock
+            Grid.Row="3"
+            Margin="0,16,0,0"
+            FontSize="12"
+            Foreground="{StaticResource TextSecondaryBrush}"
+            Text="{Binding Books.Count, StringFormat='Total books: {0}'}"
+            />
     </Grid>
 </UserControl>
