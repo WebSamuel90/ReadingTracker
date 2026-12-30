@@ -78,6 +78,7 @@
                         Command="{Binding NavigateToBooksCommand}"
                         Content="Books"
                         GroupName="Navigation"
+                        IsChecked="True"
                         Style="{StaticResource NavigationButtonStyle}"
                         />
 

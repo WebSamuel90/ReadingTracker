@@ -14,5 +14,8 @@ public partial class MainWindow : Window
 
         var viewModel = new MainWindowViewModel();
         DataContext = viewModel;
+
+        Loaded += async (_, _) =>
+        await viewModel.NavigateToBooksCommand.ExecuteAsync(null);
     }
 }
