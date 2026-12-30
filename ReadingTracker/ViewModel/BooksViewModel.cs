@@ -16,21 +16,53 @@ public partial class BooksViewModel : ObservableObject
 
     [ObservableProperty]
     private ObservableCollection<Book> _books = [];
+
+    [ObservableProperty]
+    private string _searchText = string.Empty;
+
+    [ObservableProperty]
+    private string _selectedStatusFilter = "All";
+
+    public List<string> StatusFilters { get; } =
+    [
+        "All",
+        .. Enum.GetNames<ReadingStatus>()
+    ];
     public async Task LoadBooksAsync()
     {
         await using var context = new ReadingTrackerContext();
-        var books = await context.Books
-         .AsNoTracking()
-         .Include(b => b.Language)
-         .Include(b => b.Series)
-         .Include(b => b.Authors)
-         .Include(b => b.Genres)
-         .AsSplitQuery()
-         .OrderBy(b => b.Series == null)
-         .ThenBy(b => b.Series!.Name)
-         .ThenBy(b => b.SeriesPart)
-         .ThenBy(b => b.Title)
-         .ToListAsync();
+
+        var query = context.Books
+            .AsNoTracking()
+            .Include(b => b.Language)
+            .Include(b => b.Series)
+            .Include(b => b.Authors)
+            .Include(b => b.Genres)
+            .AsSplitQuery();
+
+        if (!string.IsNullOrWhiteSpace(SearchText))
+        {
+            var search = SearchText.Trim();
+
+            query = query.Where(b =>
+                b.Title.Contains(search) ||
+                b.Authors.Any(a =>
+                    (a.FirstName + " " + (a.LastName ?? ""))
+                        .Contains(search)));
+        }
+
+        if (Enum.TryParse<ReadingStatus>(
+            SelectedStatusFilter, out var status))
+        {
+            query = query.Where(b => b.ReadingStatus == status);
+        }
+
+        var books = await query
+            .OrderBy(b => b.Series == null)
+            .ThenBy(b => b.Series!.Name)
+            .ThenBy(b => b.SeriesPart)
+            .ThenBy(b => b.Title)
+            .ToListAsync();
 
         Books = new ObservableCollection<Book>(books);
     }
@@ -329,6 +361,26 @@ public partial class BooksViewModel : ObservableObject
         catch (SqlException ex)
         {
             Debug.WriteLine(ex);
+            MessageBox.Show(
+                "A database error occurred. Please try again.",
+                "Database error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
+            );
+        }
+    }
+
+    [RelayCommand]
+    private async Task ApplyFilters()
+    {
+        try
+        {
+            await LoadBooksAsync();
+        }
+        catch (SqlException ex)
+        {
+            Debug.WriteLine(ex);
+
             MessageBox.Show(
                 "A database error occurred. Please try again.",
                 "Database error",

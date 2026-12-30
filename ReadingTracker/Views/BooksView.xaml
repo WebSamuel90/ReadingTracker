@@ -38,17 +38,19 @@
         </Grid>
 
         <!--  Search and filters  -->
+        <!--  Search and filters  -->
         <Grid Grid.Row="1" Margin="0,0,0,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <StackPanel Margin="0,0,16,0">
                 <TextBlock
                     Margin="0,0,0,6"
                     Foreground="{StaticResource TextSecondaryBrush}"
-                    Text="Search books"
+                    Text="Search by title or author"
                     />
 
                 <TextBox Style="{StaticResource FormTextBoxStyle}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
@@ -69,6 +71,16 @@
                     SelectedItem="{Binding SelectedStatusFilter}"
                     />
             </StackPanel>
+
+            <Button
+                Grid.Column="2"
+                Height="40"
+                Margin="16,0,0,0"
+                VerticalAlignment="Bottom"
+                Command="{Binding ApplyFiltersCommand}"
+                Content="Apply filters"
+                Style="{StaticResource PrimaryButtonStyle}"
+                />
         </Grid>
 
         <!--  Books list  -->
