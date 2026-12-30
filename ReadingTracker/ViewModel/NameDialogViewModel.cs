@@ -23,18 +23,19 @@ public partial class NameDialogViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(Name))
         {
-            ErrorMessage = "The name cannot be empty";
+            ErrorMessage = "The name cannot be empty.";
             return;
         }
 
         var newName = Name.Trim();
         if (newName.Length > _maxLength)
         {
-            ErrorMessage = $"The name cannot be more than {_maxLength} characters";
+            ErrorMessage = $"The name cannot be more than {_maxLength} characters.";
             return;
         }
 
         ErrorMessage = string.Empty;
+
         Name = newName;
 
         RequestClose?.Invoke(this, true);

@@ -22,6 +22,9 @@
             <DataTemplate DataType="{x:Type vm:SeriesViewModel}">
                 <views:SeriesView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AuthorsViewModel}">
+                <views:AuthorsView />
+            </DataTemplate>
 
         </ResourceDictionary>
     </Application.Resources>

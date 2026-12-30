@@ -14,12 +14,14 @@ public partial class MainWindowViewModel : ObservableObject
     public LanguagesViewModel LanguagesViewModel { get; }
     public GenresViewModel GenresViewModel { get; }
     public SeriesViewModel SeriesViewModel { get; }
+    public AuthorsViewModel AuthorsViewModel { get; }
 
     public MainWindowViewModel()
     {
         LanguagesViewModel = new LanguagesViewModel();
         GenresViewModel = new GenresViewModel();
         SeriesViewModel = new SeriesViewModel();
+        AuthorsViewModel = new AuthorsViewModel();
     }
 
     [RelayCommand]
@@ -69,6 +71,26 @@ public partial class MainWindowViewModel : ObservableObject
         {
             await SeriesViewModel.InitializeAsync();
             CurrentViewModel = SeriesViewModel;
+        }
+        catch (SqlException ex)
+        {
+            Debug.WriteLine(ex);
+            MessageBox.Show(
+                "A database error occurred. Please try again.",
+                "Database error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
+            );
+        }
+    }
+
+    [RelayCommand]
+    private async Task NavigateToAuthors()
+    {
+        try
+        {
+            await AuthorsViewModel.InitializeAsync();
+            CurrentViewModel = AuthorsViewModel;
         }
         catch (SqlException ex)
         {
